@@ -1,0 +1,56 @@
+{
+  "name": "RIKA RK120-01 풍속/풍향 센서",
+  "manufacturer": "Hunan Rika Electronic",
+  "model": "RK120-01",
+  "description": "풍속·풍향 일체형 센서 (RS485 Modbus RTU)\n공장 초기값: 주소 1, 9600 N 8 1\n값 환산 (FC03, 0x0000~0x0001):\n  풍속 = 값/10 m/s (예: 0x015C = 34.8 m/s)\n  풍향 = 값 ° (예: 0x0073 = 115°)\n주소 변경: 0x0020(32) 레지스터에 FC06으로 새 주소 쓰기 (예: 01 06 00 20 00 02 09 C1 → 주소 2)\n통신 속도 변경: 0x0010(16) 레지스터에 FC06으로 코드 쓰기\n  1:4800, 2:9600, 3:14400, 4:19200, 8:38400, 12:57600, 24:115200\n설치: 브래킷의 화살표가 지리상 남쪽을 향하게 설치\n원래 주소를 모르면 '슬레이브 검색'으로 찾으세요 (설명서는 브로드캐스트 주소 00 사용을 안내, 버스에 이 센서만 연결).",
+  "pdfs": [
+    "RK120-01 Combined Wind Speed & Direction Sensor user manual V5.0.pdf"
+  ],
+  "connection": {
+    "mode": "RtuSerial",
+    "host": "127.0.0.1",
+    "port": 502,
+    "serial_port": "COM3",
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "None",
+    "stop_bits": 1,
+    "connect_timeout_ms": 3000,
+    "response_timeout_ms": 1000,
+    "delay_between_polls_ms": 50
+  },
+  "docs": [
+    {
+      "id": 1,
+      "title": "풍속/풍향 (0x0000~0x0001)",
+      "def": {
+        "slave_id": 1,
+        "function": "HoldingRegisters",
+        "address": 0,
+        "quantity": 2,
+        "scan_rate_ms": 1000,
+        "enabled": true,
+        "skip_missing": true
+      },
+      "aliases": [
+        "풍속 [÷10 m/s]",
+        "풍향 [°]"
+      ],
+      "formats": [
+        "Unsigned",
+        "Unsigned"
+      ],
+      "rows": 10,
+      "plc_addresses": false,
+      "show_alias": true
+    }
+  ],
+  "address_change": {
+    "register": 32,
+    "use_fc16": false,
+    "encoding": "Plain",
+    "needs_power_cycle": false
+  },
+  "last_pdf": 0,
+  "last_page": 5
+}

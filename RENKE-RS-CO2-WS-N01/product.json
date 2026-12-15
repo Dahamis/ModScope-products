@@ -1,0 +1,125 @@
+{
+  "name": "Renke RS-CO2 WS-N01 CO2/온도/습도 센서",
+  "manufacturer": "Shandong Renke Control Technology",
+  "model": "RS-CO2 WS-N01",
+  "description": "CO2·온도·습도 트랜스미터 (RS485 Modbus RTU)\n공장 초기값: 주소 1, 4800 N 8 1 (다른 센서와 달리 9600이 아님)\n값 환산 (FC03, 0x0000~0x0002):\n  습도 = 값/10 %RH (예: 0x0167 = 35.9 %RH)\n  온도 = 값/10 ℃ (부호 있음, 예: 0xFFB5 = -7.5 ℃)\n  CO2 = 값 ppm (예: 0x0BB8 = 3000 ppm)\n설명서 4.3절 표는 0x0000을 온도, 0x0001을 습도로 적었지만, 값 범위와 4.4.2절 예시는 0x0000이 습도, 0x0001이 온도임. 여기서는 예시를 따름\n예열: 2분 후 사용 가능, 10분 후 최고 정밀도. 폴링 간격과 응답 대기는 200 ms 이상 권장\n주소 변경: 설명서에 주소 레지스터가 없음. 제조사의 '485 parameter setting software'로 변경하세요.",
+  "pdfs": [
+    "RS-CO2 WS-N01 CO2 Temperature Humidity Transmitter V1.2.pdf"
+  ],
+  "connection": {
+    "mode": "RtuSerial",
+    "host": "127.0.0.1",
+    "port": 502,
+    "serial_port": "COM3",
+    "baud_rate": 4800,
+    "data_bits": 8,
+    "parity": "None",
+    "stop_bits": 1,
+    "connect_timeout_ms": 3000,
+    "response_timeout_ms": 1000,
+    "delay_between_polls_ms": 200
+  },
+  "docs": [
+    {
+      "id": 1,
+      "title": "측정값 (0x0000~0x0002)",
+      "def": {
+        "slave_id": 1,
+        "function": "HoldingRegisters",
+        "address": 0,
+        "quantity": 3,
+        "scan_rate_ms": 1000,
+        "enabled": true,
+        "skip_missing": true
+      },
+      "aliases": [
+        "습도 [÷10 %RH]",
+        "온도 [÷10 ℃]",
+        "CO2 [ppm]"
+      ],
+      "formats": [
+        "Unsigned",
+        "Signed",
+        "Unsigned"
+      ],
+      "rows": 10,
+      "plc_addresses": false,
+      "show_alias": true
+    },
+    {
+      "id": 2,
+      "title": "경보/교정 설정 (0x0030~0x003E)",
+      "def": {
+        "slave_id": 1,
+        "function": "HoldingRegisters",
+        "address": 48,
+        "quantity": 15,
+        "scan_rate_ms": 5000,
+        "enabled": true,
+        "skip_missing": true
+      },
+      "aliases": [
+        "온도 상한 경보 [÷10 ℃]",
+        "온도 하한 경보 [÷10 ℃]",
+        "온도 경보 복귀 편차 [÷10 ℃]",
+        "온도 교정값 [÷10 ℃]",
+        "온도 릴레이 (1:사용 0:안 함)",
+        "습도 상한 경보 [÷10 %RH]",
+        "습도 하한 경보 [÷10 %RH]",
+        "습도 경보 복귀 편차 [÷10 %RH]",
+        "습도 교정값 [÷10 %RH]",
+        "습도 릴레이 (1:사용 0:안 함)",
+        "CO2 상한 경보 [ppm]",
+        "CO2 하한 경보 [ppm]",
+        "CO2 경보 복귀 편차 [ppm]",
+        "CO2 교정값 [ppm]",
+        "CO2 릴레이 (1:사용 0:안 함)"
+      ],
+      "formats": [
+        "Signed",
+        "Signed",
+        "Unsigned",
+        "Signed",
+        "Unsigned",
+        "Unsigned",
+        "Unsigned",
+        "Unsigned",
+        "Signed",
+        "Unsigned",
+        "Unsigned",
+        "Unsigned",
+        "Unsigned",
+        "Signed",
+        "Unsigned"
+      ],
+      "rows": 15,
+      "plc_addresses": false,
+      "show_alias": true
+    },
+    {
+      "id": 3,
+      "title": "릴레이 상태 (0x0040)",
+      "def": {
+        "slave_id": 1,
+        "function": "HoldingRegisters",
+        "address": 64,
+        "quantity": 1,
+        "scan_rate_ms": 5000,
+        "enabled": true,
+        "skip_missing": true
+      },
+      "aliases": [
+        "릴레이 상태 (1:붙음 0:떨어짐)"
+      ],
+      "formats": [
+        "Unsigned"
+      ],
+      "rows": 10,
+      "plc_addresses": false,
+      "show_alias": true
+    }
+  ],
+  "address_change": null,
+  "last_pdf": 0,
+  "last_page": 6
+}

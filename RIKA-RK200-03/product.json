@@ -1,0 +1,41 @@
+{
+  "name": "RIKA RK200-03 일사량계 (Pyranometer)",
+  "manufacturer": "Hunan Rika Electronic",
+  "model": "RK200-03",
+  "description": "총 일사량 센서 (RS485 Modbus RTU)\n공장 초기값: 주소 1, 9600 N 8 1\n값 환산: 일사량 = 값 W/m² (예: 0x03B4 = 948 W/m²)\n주소 변경 (Class A/B): 0x0501(1281) 레지스터에 FC16으로 '새 주소 × 256' 쓰기 (상위 바이트가 주소)\n  예) 주소 2 → 512 (0x0200), 주소 5 → 1280 (0x0500). 그냥 2를 쓰면 0x0002가 되어 주소가 0이 될 수 있음\n  응답은 바뀐 새 주소로 오므로, 쓴 뒤 폴 창의 슬레이브 ID도 바꿔야 함\n주소 변경 (Class C): 표준이 아닌 전용 명령(0x10/0x20)을 써서 이 프로그램으로는 바꿀 수 없음. 설명서 7.2, 7.3절 참고",
+  "pdfs": ["RK200-03 Pyranometer user manual V5.0.pdf"],
+  "connection": {
+    "mode": "RtuSerial",
+    "host": "127.0.0.1",
+    "port": 502,
+    "serial_port": "COM3",
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "None",
+    "stop_bits": 1,
+    "connect_timeout_ms": 3000,
+    "response_timeout_ms": 1000,
+    "delay_between_polls_ms": 50
+  },
+  "docs": [
+    {
+      "id": 1,
+      "title": "일사량 (0x0000)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 0, "quantity": 1, "scan_rate_ms": 1000, "enabled": true, "skip_missing": true },
+      "aliases": ["일사량 [W/m²]"],
+      "formats": ["Unsigned"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    },
+    {
+      "id": 2,
+      "title": "슬레이브 주소 (0x0501, Class A/B)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 1281, "quantity": 1, "scan_rate_ms": 5000, "enabled": true, "skip_missing": true },
+      "aliases": ["주소 (상위 바이트, 0x0200=주소 2)"],
+      "formats": ["Hex"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    }
+  ],
+  "address_change": { "register": 1281, "use_fc16": true, "encoding": "HighByte", "needs_power_cycle": false },
+  "last_pdf": 0,
+  "last_page": 7
+}

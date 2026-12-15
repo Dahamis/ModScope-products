@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "products": [
+    {
+      "id": "BGT-ECTDS10",
+      "files": [
+        {
+          "name": "BGT-ECTDS10 User's manual.pdf",
+          "size": 1429658,
+          "sha256": "a28f789aa4c45648ddf1a91314864901bf4642e6f4678cbc1e006ae84fdc160a"
+        },
+        {
+          "name": "product.json",
+          "size": 3304,
+          "sha256": "bdf114cb16c9df3d51ce99beb68c5a765d01515da725091e40b7a13cba4f1203"
+        }
+      ]
+    },
+    {
+      "id": "BGT-PH10",
+      "files": [
+        {
+          "name": "BGT-PH10 PH Sensor User's manual.pdf",
+          "size": 529474,
+          "sha256": "4c3db2149ff2ca3897bc5afba4cdc98ebe1300b8582ca86e8ef388a353316d57"
+        },
+        {
+          "name": "product.json",
+          "size": 2726,
+          "sha256": "c912b66bd72f066e6864030db60968334852ce9977a2cf197648f4a0643786f1"
+        }
+      ]
+    },
+    {
+      "id": "RENKE-RS-CO2-WS-N01",
+      "files": [
+        {
+          "name": "RS-CO2 WS-N01 CO2 Temperature Humidity Transmitter V1.2.pdf",
+          "size": 291731,
+          "sha256": "8126150bec7dde7834fd8f2d1faa8b0bf07102a259afef8f674a28655aaed140"
+        },
+        {
+          "name": "product.json",
+          "size": 3764,
+          "sha256": "04d5eaecb8a9ceed587ca2cac2494a8a6eaa82a619e78348e469361ed63f96c6"
+        }
+      ]
+    },
+    {
+      "id": "RIKA-RK120-01",
+      "files": [
+        {
+          "name": "RK120-01 Combined Wind Speed & Direction Sensor user manual V5.0.pdf",
+          "size": 311467,
+          "sha256": "7da4beabc287a9a556c16fc1796479784069b80ba1e7f762a603be7d8a565081"
+        },
+        {
+          "name": "product.json",
+          "size": 1924,
+          "sha256": "34d87194864e9e05062515863aa532ea1faaef8c6415814959c15d751778b951"
+        }
+      ]
+    },
+    {
+      "id": "RIKA-RK200-03",
+      "files": [
+        {
+          "name": "RK200-03 Pyranometer user manual V5.0.pdf",
+          "size": 389018,
+          "sha256": "dd36c6d37990382f24d266ec293af19a01bd00a11c47cf5e6a65b32b5fee4dbe"
+        },
+        {
+          "name": "product.json",
+          "size": 2052,
+          "sha256": "e1648275e4e92ec213bc2bd39b9dc4be900028fed6c0ccd7f3e35bed90e025b8"
+        }
+      ]
+    },
+    {
+      "id": "RIKA-RK300-03",
+      "files": [
+        {
+          "name": "RK300-03 CO2 Concentration Sensor User Manual V5.0.pdf",
+          "size": 300830,
+          "sha256": "2e9e6787febf507a140b6e6961712b4d335cc111ed18c34cb7878ff6c72e8ac5"
+        },
+        {
+          "name": "product.json",
+          "size": 1654,
+          "sha256": "c4e74b91a30f6507ce4a9464d3ee605d9c0bac03f454e7f35b68ddbe02405223"
+        }
+      ]
+    },
+    {
+      "id": "RIKA-RK330-01",
+      "files": [
+        {
+          "name": "RK330-01 Atmospheric Temperature, Humidity & Pressure Sensor user manual V5.0.pdf",
+          "size": 357968,
+          "sha256": "54e1803b6628f44ff8ba6df30d67bf868f308ab7944057800ce54922bca80632"
+        },
+        {
+          "name": "product.json",
+          "size": 2188,
+          "sha256": "cd167fb1154ae40279f3eb251adff2eba2c8a3a0a80134c644e3e2be99f2ad14"
+        }
+      ]
+    },
+    {
+      "id": "RIKA-RK520-02",
+      "files": [
+        {
+          "name": "RK520-02 Soil Moisture, Temperature & EC Sensor.pdf",
+          "size": 259282,
+          "sha256": "fa2246f911c43b0d95bbafe45155d2eb904ea557f4b15453f98318f8caedfaf9"
+        },
+        {
+          "name": "product.json",
+          "size": 2066,
+          "sha256": "ea6e8b4ee4b74d013d6e5e827f5ec402f54ac0f744928bd24144326120a4f0f5"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "RIKA RK330-01 대기 온도/습도/기압 센서",
+  "manufacturer": "Hunan Rika Electronic",
+  "model": "RK330-01",
+  "description": "대기 온도·습도·기압 센서 (RS485 Modbus RTU)\n공장 초기값: 주소 1, 9600 N 8 1\n값 환산 (FC03, 0x0000~0x0002):\n  온도 = 값/10 ℃ (부호 있음, 예: 0x0121 = 28.9 ℃, 0xFF05 = -25.1 ℃)\n  습도 = 값/10 %RH (예: 0x0164 = 35.6 %RH)\n  기압 = 값/10 hPa (예: 0x2728 = 1002.4 hPa)\n모델별 측정 항목: A = 온도·습도, B = 온도·습도·기압, C = 온도만, D = 습도만 (없는 항목은 '없음'으로 표시될 수 있음)\n주소 변경: 0x0000 레지스터에 FC06으로 새 주소 쓰기 (예: 01 06 00 00 00 02 08 0B → 주소 2)\n  주의: 읽을 때는 온도, 쓸 때는 주소인 레지스터임. 폴 창의 온도 칸에 값을 쓰면 슬레이브 주소가 바뀜\n원래 주소를 모르면 '슬레이브 검색'으로 찾으세요 (설명서는 브로드캐스트 주소 FE 사용을 안내, 버스에 이 센서만 연결).",
+  "pdfs": [
+    "RK330-01 Atmospheric Temperature, Humidity & Pressure Sensor user manual V5.0.pdf"
+  ],
+  "connection": {
+    "mode": "RtuSerial",
+    "host": "127.0.0.1",
+    "port": 502,
+    "serial_port": "COM3",
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "None",
+    "stop_bits": 1,
+    "connect_timeout_ms": 3000,
+    "response_timeout_ms": 1000,
+    "delay_between_polls_ms": 50
+  },
+  "docs": [
+    {
+      "id": 1,
+      "title": "온도/습도/기압 (0x0000~0x0002)",
+      "def": {
+        "slave_id": 1,
+        "function": "HoldingRegisters",
+        "address": 0,
+        "quantity": 3,
+        "scan_rate_ms": 1000,
+        "enabled": true,
+        "skip_missing": true
+      },
+      "aliases": [
+        "온도 [÷10 ℃]",
+        "습도 [÷10 %RH]",
+        "기압 [÷10 hPa]"
+      ],
+      "formats": [
+        "Signed",
+        "Unsigned",
+        "Unsigned"
+      ],
+      "rows": 10,
+      "plc_addresses": false,
+      "show_alias": true
+    }
+  ],
+  "address_change": {
+    "register": 0,
+    "use_fc16": false,
+    "encoding": "Plain",
+    "needs_power_cycle": false
+  },
+  "last_pdf": 0,
+  "last_page": 5
+}

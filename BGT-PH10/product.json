@@ -1,0 +1,57 @@
+{
+  "name": "BGT PH10 토양 pH 센서",
+  "manufacturer": "BGT",
+  "model": "PH10",
+  "description": "토양/수질 pH 센서 (RS485 Modbus RTU)\n공장 초기값: 주소 1, 9600 N 8 1\n값 환산: 온도 = 값/100 ℃, pH = 값/100\n통신 설정 변경 후에는 센서 전원을 다시 켜야 적용됩니다.",
+  "pdfs": ["BGT-PH10 PH Sensor User's manual.pdf"],
+  "connection": {
+    "mode": "RtuSerial",
+    "host": "127.0.0.1",
+    "port": 502,
+    "serial_port": "COM3",
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "None",
+    "stop_bits": 1,
+    "connect_timeout_ms": 3000,
+    "response_timeout_ms": 1000,
+    "delay_between_polls_ms": 50
+  },
+  "docs": [
+    {
+      "id": 1,
+      "title": "측정값 (0x0000~0x0002)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 0, "quantity": 3, "scan_rate_ms": 1000, "enabled": true, "skip_missing": true },
+      "aliases": ["온도 [÷100 ℃]", "pH [÷100]", "pH 교정 AD"],
+      "formats": ["Signed", "Unsigned", "Signed"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    },
+    {
+      "id": 2,
+      "title": "온도 보상 (0x0020)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 32, "quantity": 1, "scan_rate_ms": 5000, "enabled": true, "skip_missing": true },
+      "aliases": ["온도 보상 (0:켬 1:끔)"],
+      "formats": ["Unsigned"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    },
+    {
+      "id": 3,
+      "title": "pH 교정점 (0x0030~0x0032)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 48, "quantity": 3, "scan_rate_ms": 5000, "enabled": true, "skip_missing": true },
+      "aliases": ["교정점0 AD (pH 4.01)", "교정점1 AD (pH 7.00)", "교정점2 AD (pH 10.01)"],
+      "formats": ["Signed", "Signed", "Signed"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    },
+    {
+      "id": 4,
+      "title": "통신 설정 (0x0200~0x0207)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 512, "quantity": 8, "scan_rate_ms": 5000, "enabled": true, "skip_missing": true },
+      "aliases": ["슬레이브 주소 (0~255)", "통신 속도 (3:9600 4:19200)", "프로토콜 (0:RTU 1:ASCII)", "패리티 (0:없음 1:짝수 2:홀수)", "데이터 비트 (1:8비트)", "정지 비트 (0:1 1:2)", "응답 지연 [×10 ms]", "자동 출력 간격 [초]"],
+      "formats": ["Unsigned", "Unsigned", "Unsigned", "Unsigned", "Unsigned", "Unsigned", "Unsigned", "Unsigned"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    }
+  ],
+  "address_change": { "register": 512, "use_fc16": false, "encoding": "Plain", "needs_power_cycle": true },
+  "last_pdf": 0,
+  "last_page": 7
+}

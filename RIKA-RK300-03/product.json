@@ -1,0 +1,54 @@
+{
+  "name": "RIKA RK300-03 CO2 센서",
+  "manufacturer": "Hunan Rika Electronic",
+  "model": "RK300-03",
+  "description": "CO2 농도 센서 (RS485 Modbus RTU, NDIR 방식)\n공장 초기값: 주소 1, 9600 N 8 1\n값 환산 (FC03, 0x0000): CO2 = 값 ppm (예: 0x0E48 = 3656 ppm)\n측정 범위: 0~2000 / 0~5000 / 0~10000 ppm (모델별), 예열 시간 3분\n주소 변경: 0x0030(48) 레지스터에 FC06으로 새 주소 쓰기 (예: 02 06 00 30 00 01 48 36 → 주소 2를 1로)\n원래 주소를 모르면 '슬레이브 검색'으로 찾으세요 (설명서는 브로드캐스트 주소 FE 사용을 안내, 버스에 이 센서만 연결).",
+  "pdfs": [
+    "RK300-03 CO2 Concentration Sensor User Manual V5.0.pdf"
+  ],
+  "connection": {
+    "mode": "RtuSerial",
+    "host": "127.0.0.1",
+    "port": 502,
+    "serial_port": "COM3",
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "None",
+    "stop_bits": 1,
+    "connect_timeout_ms": 3000,
+    "response_timeout_ms": 1000,
+    "delay_between_polls_ms": 50
+  },
+  "docs": [
+    {
+      "id": 1,
+      "title": "CO2 농도 (0x0000)",
+      "def": {
+        "slave_id": 1,
+        "function": "HoldingRegisters",
+        "address": 0,
+        "quantity": 1,
+        "scan_rate_ms": 1000,
+        "enabled": true,
+        "skip_missing": true
+      },
+      "aliases": [
+        "CO2 [ppm]"
+      ],
+      "formats": [
+        "Unsigned"
+      ],
+      "rows": 10,
+      "plc_addresses": false,
+      "show_alias": true
+    }
+  ],
+  "address_change": {
+    "register": 48,
+    "use_fc16": false,
+    "encoding": "Plain",
+    "needs_power_cycle": false
+  },
+  "last_pdf": 0,
+  "last_page": 5
+}

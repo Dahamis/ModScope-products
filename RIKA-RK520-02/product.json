@@ -1,0 +1,41 @@
+{
+  "name": "RIKA RK520-02 토양 수분/온도/EC 센서",
+  "manufacturer": "Hunan Rika Electronic",
+  "model": "RK520-02",
+  "description": "토양 수분·온도·전기전도도(EC) 센서 (RS485 Modbus RTU)\n공장 초기값: 주소 1, 9600 N 8 1\n값 환산 (FC03, 0x0000~0x0002):\n  온도 = 값/10 ℃ (부호 있음, 예: 0x0116 = 27.8 ℃, 0xFF05 = -25.1 ℃)\n  수분 = 값/10 % (예: 0x03E8 = 100.0 %)\n  EC = 값 µS/cm (예: 0x011E = 286 µS/cm ≈ 0.28 mS/cm)\n주소 변경: 0x0200(512) 레지스터에 FC06으로 새 주소 쓰기 (예: 01 06 02 00 00 02 09 B3 → 주소 2)\n원래 주소를 모르면 '슬레이브 검색'으로 찾으세요 (설명서는 브로드캐스트 주소 FE 사용을 안내, 버스에 이 센서만 연결).",
+  "pdfs": ["RK520-02 Soil Moisture, Temperature & EC Sensor.pdf"],
+  "connection": {
+    "mode": "RtuSerial",
+    "host": "127.0.0.1",
+    "port": 502,
+    "serial_port": "COM3",
+    "baud_rate": 9600,
+    "data_bits": 8,
+    "parity": "None",
+    "stop_bits": 1,
+    "connect_timeout_ms": 3000,
+    "response_timeout_ms": 1000,
+    "delay_between_polls_ms": 50
+  },
+  "docs": [
+    {
+      "id": 1,
+      "title": "측정값 (0x0000~0x0002)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 0, "quantity": 3, "scan_rate_ms": 1000, "enabled": true, "skip_missing": true },
+      "aliases": ["온도 [÷10 ℃]", "수분 [÷10 %]", "EC [µS/cm]"],
+      "formats": ["Signed", "Unsigned", "Unsigned"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    },
+    {
+      "id": 2,
+      "title": "슬레이브 주소 (0x0200)",
+      "def": { "slave_id": 1, "function": "HoldingRegisters", "address": 512, "quantity": 1, "scan_rate_ms": 5000, "enabled": true, "skip_missing": true },
+      "aliases": ["슬레이브 주소"],
+      "formats": ["Unsigned"],
+      "rows": 10, "plc_addresses": false, "show_alias": true
+    }
+  ],
+  "address_change": { "register": 512, "use_fc16": false, "encoding": "Plain", "needs_power_cycle": false },
+  "last_pdf": 0,
+  "last_page": 5
+}
