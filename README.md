@@ -19,7 +19,7 @@ index.json                 제품 목록 (make_index로 자동 생성, 직접 �
 ## 제품 추가 / 수정 방법
 1. ModScope에서 제품을 등록하거나 고친 뒤, `등록된 제품 불러오기` → `폴더 열기`에서 제품 폴더를 찾습니다.
 2. 그 폴더를 이 저장소에 복사합니다 (기존 제품이면 같은 폴더에 덮어쓰기).
-3. `index.json`을 다시 만듭니다 (ModScope 소스 폴더에서 실행):
+3. `index.json`을 다시 만듭니다 (ModScope 소스 폴더에서 실행. ModScope의 `products/` 서브모듈에서 작업하면 경로는 생략):
    ```bash
    cargo run --release --bin make_index -- <이 저장소 경로>
    ```
